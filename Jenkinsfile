@@ -1,30 +1,31 @@
 pipeline{
-    agent any{
-        tools{
-            jdk 'JDK21'
-            maven 'Maven'
+    agent any
+
+    tools{
+        jdk 'JDK21'
+        maven 'Maven'
+    }
+    stages{
+        stage('Checkout'){
+            steps{
+                checkout scm
+            }
         }
-        stages{
-            stage('Checkout'){
-                steps{
-                    checkout scm
-                }
+        stage('Build'){
+            steps{
+                bat 'mvn clean package'
             }
-            stage('Build'){
-                steps{
-                    bat 'mvn clean package'
-                }
+        }
+        stage('Test'){
+            steps{
+                bat 'mvn test'
             }
-            stage('Test'){
-                steps{
-                    bat 'mvn test'
-                }
-            }
-            stage('Deploy'){
-                steps{
-                    echo 'Deployed successfully'
-                }
+        }
+        stage('Deploy'){
+            steps{
+                echo 'Deployed successfully'
             }
         }
     }
 }
+
